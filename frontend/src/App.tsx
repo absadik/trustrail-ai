@@ -1143,3 +1143,388 @@ function App() {
                     onClick={runAssessment}
                  
   
+          {/* RESEARCH LAB */}
+          {section === "research" && (
+            <>
+              <section className="page-intro">
+                <div className="eyebrow">
+                  <FlaskConical size={15} />
+                  EXPERIMENTAL RESEARCH ENVIRONMENT
+                </div>
+                <h2>Measure intelligence. Validate the evidence.</h2>
+                <p>
+                  Explore controlled payment scenarios and compare
+                  assessment approaches. This research environment
+                  does not claim validated fraud-detection accuracy.
+                </p>
+              </section>
+
+              <div className="notice-banner">
+                <CircleHelp size={19} />
+                <div>
+                  <strong>Experimental results are not benchmark results.</strong>
+                  <p>
+                    The current experiment runs the local deterministic
+                    rules engine. AI-only and hybrid benchmark comparisons
+                    still require a labelled evaluation dataset.
+                  </p>
+                </div>
+              </div>
+
+              <section className="metric-grid">
+                <div className="metric-card">
+                  <div className="metric-icon teal">
+                    <FlaskConical size={21} />
+                  </div>
+                  <div className="metric-label">EXPERIMENT RUNS</div>
+                  <div className="metric-value">{researchRuns}</div>
+                  <div className="metric-foot">This browser session</div>
+                </div>
+
+                <div className="metric-card">
+                  <div className="metric-icon blue">
+                    <FileSearch size={21} />
+                  </div>
+                  <div className="metric-label">CONTROLLED CASES</div>
+                  <div className="metric-value">{scenarios.length}</div>
+                  <div className="metric-foot">Built-in sample scenarios</div>
+                </div>
+
+                <div className="metric-card">
+                  <div className="metric-icon purple">
+                    <Globe2 size={21} />
+                  </div>
+                  <div className="metric-label">LANGUAGE TARGET</div>
+                  <div className="metric-value metric-text">EN / HA</div>
+                  <div className="metric-foot">English and Hausa research goal</div>
+                </div>
+
+                <div className="metric-card">
+                  <div className="metric-icon orange">
+                    <Activity size={21} />
+                  </div>
+                  <div className="metric-label">VALIDATED ACCURACY</div>
+                  <div className="metric-value metric-text">NOT MEASURED</div>
+                  <div className="metric-foot">No validated benchmark yet</div>
+                </div>
+              </section>
+
+              <section className="panel">
+                <div className="panel-heading">
+                  <div>
+                    <h3>Research experiment controller</h3>
+                    <p>Run the built-in cases against the local rules engine</p>
+                  </div>
+                  <FlaskConical size={21} />
+                </div>
+
+                <div className="experiment-intro">
+                  <div>
+                    <span className="experiment-label">EXPERIMENT</span>
+                    <h4>Initial payment-risk scenario evaluation</h4>
+                    <p>
+                      Four controlled examples cover urgency pressure,
+                      credential requests, ordinary purchases and changed
+                      supplier account details.
+                    </p>
+                  </div>
+
+                  <button
+                    className="primary-button"
+                    onClick={runResearch}
+                  >
+                    <Play size={17} />
+                    Run experiment
+                  </button>
+                </div>
+
+                <div className="scenario-table">
+                  <div className="scenario-table-head">
+                    <span>TEST CASE</span>
+                    <span>PAYMENT CONTEXT</span>
+                    <span>STATUS</span>
+                  </div>
+
+                  {scenarios.map((scenario, index) => (
+                    <div className="scenario-table-row" key={scenario.title}>
+                      <strong>CASE 0{index + 1}</strong>
+                      <span>{scenario.title}</span>
+                      <span className="panel-tag">READY</span>
+                    </div>
+                  ))}
+                </div>
+              </section>
+
+              {researchResults.length > 0 && (
+                <section className="panel">
+                  <div className="panel-heading">
+                    <div>
+                      <h3>Experiment output</h3>
+                      <p>
+                        Local rule findings from the most recent run
+                      </p>
+                    </div>
+                    <span className="panel-tag">RUN {researchRuns}</span>
+                  </div>
+
+                  <div className="research-results">
+                    {researchResults.map((result, index) => (
+                      <div className="research-result-row" key={result.title}>
+                        <div className="research-case-number">
+                          0{index + 1}
+                        </div>
+
+                        <div className="research-case-info">
+                          <strong>{result.title}</strong>
+                          <small>
+                            {result.signals} warning signal(s) detected
+                          </small>
+                        </div>
+
+                        <span className={`risk-pill ${riskClass(result.risk)}`}>
+                          {result.risk}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="research-disclaimer">
+                    These outcomes show what the current rules detect.
+                    They do not establish precision, recall, F1 score,
+                    false-positive rate or real-world fraud detection
+                    performance.
+                  </div>
+                </section>
+              )}
+
+              <section className="panel">
+                <div className="panel-heading">
+                  <div>
+                    <h3>Research evaluation framework</h3>
+                    <p>Proposed comparison for future controlled studies</p>
+                  </div>
+                  <Activity size={20} />
+                </div>
+
+                <div className="comparison-grid">
+                  <div className="comparison-card">
+                    <span>MODEL 01</span>
+                    <h4>AI only</h4>
+                    <p>Evaluate language and contextual interpretation.</p>
+                  </div>
+
+                  <div className="comparison-card">
+                    <span>MODEL 02</span>
+                    <h4>Rules only</h4>
+                    <p>Evaluate transparent deterministic warning patterns.</p>
+                  </div>
+
+                  <div className="comparison-card">
+                    <span>MODEL 03</span>
+                    <h4>AI + rules</h4>
+                    <p>Evaluate combined evidence and disagreement handling.</p>
+                  </div>
+
+                  <div className="comparison-card">
+                    <span>MODEL 04</span>
+                    <h4>Policy-governed hybrid</h4>
+                    <p>Evaluate AI, rules, behavioural context and policy controls.</p>
+                  </div>
+                </div>
+
+                <div className="metrics-framework">
+                  <strong>Metrics required for a proper research study</strong>
+                  <div className="metrics-tags">
+                    <span>Precision</span>
+                    <span>Recall</span>
+                    <span>F1 score</span>
+                    <span>False-positive rate</span>
+                    <span>Missed-threat rate</span>
+                    <span>Hausa / English performance</span>
+                    <span>Adversarial robustness</span>
+                  </div>
+                </div>
+              </section>
+            </>
+          )}
+
+          {/* AUDIT CENTRE */}
+          {section === "audit" && (
+            <>
+              <section className="page-intro">
+                <div className="eyebrow">
+                  <FileSearch size={15} />
+                  ASSESSMENT RECORDS
+                </div>
+                <h2>Review the evidence behind each assessment.</h2>
+                <p>
+                  Search the current session's assessment history
+                  and inspect recorded risk findings.
+                </p>
+              </section>
+
+              <section className="metric-grid">
+                <div className="metric-card">
+                  <div className="metric-icon teal">
+                    <FileSearch size={21} />
+                  </div>
+                  <div className="metric-label">TOTAL RECORDS</div>
+                  <div className="metric-value">{history.length}</div>
+                  <div className="metric-foot">Current browser session</div>
+                </div>
+
+                <div className="metric-card">
+                  <div className="metric-icon orange">
+                    <AlertTriangle size={21} />
+                  </div>
+                  <div className="metric-label">WARNINGS</div>
+                  <div className="metric-value">{warningCount}</div>
+                  <div className="metric-foot">Medium and high rule findings</div>
+                </div>
+
+                <div className="metric-card">
+                  <div className="metric-icon blue">
+                    <Search size={21} />
+                  </div>
+                  <div className="metric-label">SEARCH RESULTS</div>
+                  <div className="metric-value">{filteredHistory.length}</div>
+                  <div className="metric-foot">Matching records</div>
+                </div>
+              </section>
+
+              <section className="panel">
+                <div className="panel-heading">
+                  <div>
+                    <h3>Assessment history</h3>
+                    <p>Records created during this browser session</p>
+                  </div>
+                  <Settings size={20} />
+                </div>
+
+                <div className="audit-toolbar">
+                  <div className="search-box">
+                    <Search size={17} />
+                    <input
+                      value={search}
+                      onChange={(event) => setSearch(event.target.value)}
+                      placeholder="Search recipient, reference or risk..."
+                    />
+                  </div>
+
+                  <button
+                    className="secondary-button"
+                    onClick={() => {
+                      setHistory([]);
+                      setSearch("");
+                      notify("Session assessment history cleared.");
+                    }}
+                    disabled={history.length === 0}
+                  >
+                    <RefreshCw size={16} />
+                    Clear history
+                  </button>
+                </div>
+
+                {filteredHistory.length === 0 ? (
+                  <div className="empty-state">
+                    <div className="empty-icon">
+                      <FileSearch size={29} />
+                    </div>
+                    <strong>No assessment records found</strong>
+                    <p>
+                      Run a payment assessment to create a record.
+                      Records are currently kept only in browser memory.
+                    </p>
+                    <button
+                      className="primary-button"
+                      onClick={() => navigate("payment")}
+                    >
+                      Start an assessment
+                    </button>
+                  </div>
+                ) : (
+                  <div className="audit-list">
+                    {filteredHistory.map((item) => (
+                      <div className="audit-record" key={item.id}>
+                        <div className="audit-record-icon">
+                          <ShieldCheck size={19} />
+                        </div>
+
+                        <div className="audit-record-main">
+                          <strong>{item.recipient}</strong>
+                          <small>{item.id} · {item.date}</small>
+                          <p>
+                            {item.amount} · {item.purpose}
+                          </p>
+                          <span className="audit-source">
+                            SOURCE: {item.source}
+                          </span>
+                        </div>
+
+                        <div className="audit-record-side">
+                          <span className={`risk-pill ${riskClass(item.risk)}`}>
+                            {item.risk}
+                          </span>
+                          <small>
+                            {item.signals.length} signal(s)
+                          </small>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </section>
+
+              <div className="notice-banner">
+                <LockKeyhole size={19} />
+                <div>
+                  <strong>Audit storage limitation</strong>
+                  <p>
+                    These records are temporary browser-session records.
+                    They are not a permanent audit log, tamper-proof
+                    record or institutional compliance archive.
+                  </p>
+                </div>
+              </div>
+            </>
+          )}
+
+        </main>
+
+        {/* FOOTER */}
+        <footer className="app-footer">
+          <div>
+            <ShieldCheck size={15} />
+            <span>TRUSTRAIL AI</span>
+            <span className="footer-divider">·</span>
+            <span>ABSADIK TECH</span>
+          </div>
+
+          <span>
+            Research prototype · Not a payment execution system
+          </span>
+
+          <span>Version 1.0.0</span>
+        </footer>
+      </div>
+
+      {/* NOTIFICATION */}
+      {notification && (
+        <div className="toast-notification" role="status">
+          <CheckCircle2 size={18} />
+          <span>{notification}</span>
+          <button
+            onClick={() => setNotification("")}
+            aria-label="Dismiss notification"
+          >
+            <X size={16} />
+          </button>
+        </div>
+      )}
+
+    </div>
+  );
+}
+
+export default App;
+              
