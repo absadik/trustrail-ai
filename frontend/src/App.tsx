@@ -603,7 +603,6 @@ function App() {
 
   const isHausa = language === "HA";
 
-  // PART 2 CONTINUES HERE:
   return (
     <div className="app-shell">
 
@@ -1138,10 +1137,15 @@ function App() {
                     Do not paste passwords, PINs, OTPs or other private credentials.
                   </div>
 
-                  <button
-                    className="primary-button full-button assess-button"
-                    onClick={runAssessment}
-                 
+                  
+<button
+  className="primary-button full-button assess-button"
+  onClick={runAssessment}
+>
+  <Sparkles size={17} />
+  Assess Payment
+</button>
+                        
   
           {/* RESEARCH LAB */}
           {section === "research" && (
