@@ -1,13 +1,13 @@
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 
 import {
   Activity, AlertTriangle, AudioLines, Bell, BookOpen,
   BrainCircuit, CheckCircle2, ChevronRight, CircleHelp,
   Copy, FileSearch, Fingerprint, FlaskConical, Globe2,
   LayoutDashboard, LockKeyhole, Menu, Mic, Network,
-  Play, RefreshCw, Search, Settings, Shield, ShieldAlert,
-  ShieldCheck, Sparkles, UserRound, Wallet, X, Zap
+  Play, RefreshCw, Search, Settings, Shield,
+  ShieldCheck, Sparkles, Wallet, X, Zap
 } from "lucide-react";
 
 import {
@@ -116,7 +116,7 @@ const chartData = [
   { day: "Sun", assessments: 24, warnings: 5 }
 ];
 
-const policies = [
+export const policies = [
   {
     title: "Customer consent and data access",
     category: "Data governance",
@@ -286,11 +286,6 @@ function App() {
 
   const [voiceStatus, setVoiceStatus] = useState("");
   const [notification, setNotification] = useState("");
-
-  const rulesPreview = useMemo(
-    () => assessRules(message, purpose),
-    [message, purpose]
-  );
 
   const warningCount = history.filter(
     (item) =>
