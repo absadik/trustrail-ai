@@ -605,4 +605,541 @@ function App() {
 
   // PART 2 CONTINUES HERE:
   return (
+    <div className="app-shell">
+
+      {/* SIDEBAR */}
+      <aside className={`sidebar ${mobileMenu ? "sidebar-open" : ""}`}>
+        <div className="brand">
+          <div className="brand-mark">
+            <ShieldCheck size={27} />
+          </div>
+          <div>
+            <h2>TRUSTRAIL <span>AI</span></h2>
+            <small>PAYMENT TRUST INTELLIGENCE</small>
+          </div>
+          <button
+            className="icon-button mobile-close"
+            onClick={() => setMobileMenu(false)}
+            aria-label="Close menu"
+          >
+            <X size={19} />
+          </button>
+        </div>
+
+        <div className="sidebar-label">WORKSPACE</div>
+
+        <nav className="navigation">
+          {navigation.map((item) => {
+            const Icon = item.icon;
+
+            return (
+              <button
+                key={item.id}
+                className={`nav-item ${section === item.id ? "active" : ""}`}
+                onClick={() => navigate(item.id)}
+              >
+                <Icon size={19} />
+                <span>{item.label}</span>
+                {section === item.id && (
+                  <ChevronRight size={16} className="nav-arrow" />
+                )}
+              </button>
+            );
+          })}
+        </nav>
+
+        <div className="sidebar-bottom">
+          <div className="security-status">
+            <div className="status-indicator">
+              <span className="status-dot" />
+              PROTOTYPE ONLINE
+            </div>
+            <p>Research environment</p>
+            <small>Banking integrations are not connected.</small>
+          </div>
+
+          <div className="sidebar-credit">
+            <Shield size={15} />
+            <span>BUILT BY ABSADIK TECH</span>
+          </div>
+        </div>
+      </aside>
+
+      {/* MAIN WORKSPACE */}
+      <div className="workspace">
+
+        {/* TOP BAR */}
+        <header className="topbar">
+          <div className="topbar-left">
+            <button
+              className="icon-button mobile-menu-button"
+              onClick={() => setMobileMenu(true)}
+              aria-label="Open menu"
+            >
+              <Menu size={21} />
+            </button>
+
+            <div>
+              <div className="breadcrumb">
+                ABSADIK TECH <ChevronRight size={13} /> TRUSTRAIL AI
+              </div>
+              <h1>
+                {navigation.find((item) => item.id === section)?.label}
+              </h1>
+            </div>
+          </div>
+
+          <div className="topbar-actions">
+            <div className="system-online">
+              <span className="status-dot" />
+              SYSTEM ONLINE
+            </div>
+
+            <button
+              className={`language-button ${language === "HA" ? "selected" : ""}`}
+              onClick={() => setLanguage(isHausa ? "EN" : "HA")}
+              title="Switch interface language"
+            >
+              <Globe2 size={16} />
+              {language}
+            </button>
+
+            <button
+              className="icon-button notification-button"
+              onClick={() => notify("You are viewing the research prototype.")}
+              aria-label="Notifications"
+            >
+              <Bell size={19} />
+            </button>
+
+            <div className="profile-avatar">A</div>
+          </div>
+        </header>
+
+        {/* CONTENT */}
+        <main className="main-content">
+
+          {/* COMMAND CENTRE */}
+          {section === "overview" && (
+            <>
+              <section className="welcome-banner">
+                <div className="welcome-copy">
+                  <div className="eyebrow">
+                    <Sparkles size={15} />
+                    INTELLIGENT PAYMENT SECURITY
+                  </div>
+
+                  <h2>
+                    Trust every signal.<br />
+                    <span>Question every risk.</span>
+                  </h2>
+
+                  <p>
+                    A policy-governed intelligence framework designed
+                    to help people assess payment requests, identify
+                    suspicious patterns and make more informed decisions.
+                  </p>
+
+                  <div className="welcome-actions">
+                    <button
+                      className="primary-button"
+                      onClick={() => navigate("payment")}
+                    >
+                      <ShieldCheck size={17} />
+                      Start payment assessment
+                    </button>
+
+                    <button
+                      className="secondary-button"
+                      onClick={() => navigate("research")}
+                    >
+                      <FlaskConical size={17} />
+                      Explore research lab
+                    </button>
+                  </div>
+                </div>
+
+                <div className="hero-graphic">
+                  <div className="hero-orbit orbit-one" />
+                  <div className="hero-orbit orbit-two" />
+                  <div className="hero-shield">
+                    <ShieldCheck size={76} strokeWidth={1.3} />
+                  </div>
+                  <div className="hero-chip chip-one">
+                    <BrainCircuit size={17} /> AI
+                  </div>
+                  <div className="hero-chip chip-two">
+                    <Fingerprint size={17} /> TRUST
+                  </div>
+                  <div className="hero-chip chip-three">
+                    <LockKeyhole size={17} /> POLICY
+                  </div>
+                </div>
+              </section>
+
+              <section className="metric-grid">
+                <div className="metric-card">
+                  <div className="metric-icon teal">
+                    <Activity size={21} />
+                  </div>
+                  <div className="metric-label">ASSESSMENTS</div>
+                  <div className="metric-value">{history.length}</div>
+                  <div className="metric-foot">
+                    In this browser session
+                  </div>
+                </div>
+
+                <div className="metric-card">
+                  <div className="metric-icon orange">
+                    <AlertTriangle size={21} />
+                  </div>
+                  <div className="metric-label">WARNINGS IDENTIFIED</div>
+                  <div className="metric-value">{warningCount}</div>
+                  <div className="metric-foot">
+                    Medium and high local-rule findings
+                  </div>
+                </div>
+
+                <div className="metric-card">
+                  <div className="metric-icon blue">
+                    <BrainCircuit size={21} />
+                  </div>
+                  <div className="metric-label">AI SERVICE</div>
+                  <div className="metric-value metric-text">CONNECTED*</div>
+                  <div className="metric-foot">
+                    Connection checked when an assessment runs
+                  </div>
+                </div>
+
+                <div className="metric-card">
+                  <div className="metric-icon purple">
+                    <FlaskConical size={21} />
+                  </div>
+                  <div className="metric-label">RESEARCH RUNS</div>
+                  <div className="metric-value">{researchRuns}</div>
+                  <div className="metric-foot">
+                    Controlled local-rule experiments
+                  </div>
+                </div>
+              </section>
+
+              <section className="content-grid">
+                <div className="panel chart-panel">
+                  <div className="panel-heading">
+                    <div>
+                      <h3>Research activity overview</h3>
+                      <p>Illustrative sample data, not live transaction data</p>
+                    </div>
+                    <span className="panel-tag">SAMPLE DATA</span>
+                  </div>
+
+                  <div className="chart-legend">
+                    <span><i className="legend-teal" /> Assessments</span>
+                    <span><i className="legend-orange" /> Warnings</span>
+                  </div>
+
+                  <div className="chart-area">
+                    <ResponsiveContainer width="100%" height="100%">
+                      <AreaChart data={chartData}>
+                        <defs>
+                          <linearGradient id="assessmentGradient" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stopColor="#20c9b0" stopOpacity={0.3} />
+                            <stop offset="95%" stopColor="#20c9b0" stopOpacity={0} />
+                          </linearGradient>
+                        </defs>
+
+                        <CartesianGrid strokeDasharray="3 3" stroke="#203747" />
+                        <XAxis dataKey="day" stroke="#8da1af" />
+                        <YAxis stroke="#8da1af" />
+                        <Tooltip
+                          contentStyle={{
+                            background: "#102432",
+                            border: "1px solid #294252",
+                            borderRadius: "10px",
+                            color: "#ffffff"
+                          }}
+                        />
+
+                        <Area
+                          type="monotone"
+                          dataKey="assessments"
+                          stroke="#20c9b0"
+                          fill="url(#assessmentGradient)"
+                          strokeWidth={2}
+                        />
+
+                        <Area
+                          type="monotone"
+                          dataKey="warnings"
+                          stroke="#f0a45d"
+                          fill="none"
+                          strokeWidth={2}
+                        />
+                      </AreaChart>
+                    </ResponsiveContainer>
+                  </div>
+                </div>
+
+                <div className="panel architecture-panel">
+                  <div className="panel-heading">
+                    <div>
+                      <h3>Intelligence architecture</h3>
+                      <p>Four coordinated assessment layers</p>
+                    </div>
+                    <Network size={19} />
+                  </div>
+
+                  <div className="architecture-list">
+                    <div className="architecture-step">
+                      <span className="architecture-number">01</span>
+                      <div>
+                        <strong>Payment context</strong>
+                        <small>Intent, purpose and message</small>
+                      </div>
+                      <CheckCircle2 size={17} />
+                    </div>
+
+                    <div className="architecture-step">
+                      <span className="architecture-number">02</span>
+                      <div>
+                        <strong>AI intelligence</strong>
+                        <small>Language and social-engineering signals</small>
+                      </div>
+                      <BrainCircuit size={17} />
+                    </div>
+
+                    <div className="architecture-step">
+                      <span className="architecture-number">03</span>
+                      <div>
+                        <strong>Independent rules</strong>
+                        <small>Deterministic security checks</small>
+                      </div>
+                      <ShieldCheck size={17} />
+                    </div>
+
+                    <div className="architecture-step">
+                      <span className="architecture-number">04</span>
+                      <div>
+                        <strong>Policy governance</strong>
+                        <small>Evidence, limitations and decisions</small>
+                      </div>
+                      <LockKeyhole size={17} />
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <section className="panel scenarios-panel">
+                <div className="panel-heading">
+                  <div>
+                    <h3>Explore controlled scenarios</h3>
+                    <p>Load an example into the payment assessment workspace</p>
+                  </div>
+                  <Zap size={19} />
+                </div>
+
+                <div className="scenario-grid">
+                  {scenarios.map((scenario, index) => (
+                    <button
+                      className="scenario-card"
+                      key={scenario.title}
+                      onClick={() => loadScenario(index)}
+                    >
+                      <span className="scenario-index">
+                        CASE 0{index + 1}
+                      </span>
+                      <strong>{scenario.title}</strong>
+                      <small>{scenario.purpose}</small>
+                      <span className="scenario-open">
+                        Open case <ChevronRight size={15} />
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              </section>
+            </>
+          )}
+
+          {/* PAYMENT PROTECTION */}
+          {section === "payment" && (
+            <>
+              <section className="page-intro">
+                <div className="eyebrow">
+                  <ShieldCheck size={15} />
+                  PAYMENT TRUST ASSESSMENT
+                </div>
+                <h2>Understand the payment before you proceed.</h2>
+                <p>
+                  Review recipient information, payment purpose and
+                  communication signals before making your own decision.
+                </p>
+              </section>
+
+              <div className="notice-banner">
+                <AlertTriangle size={19} />
+                <div>
+                  <strong>Research prototype — no money is transferred.</strong>
+                  <p>
+                    Account-name lookup below is simulated. No bank,
+                    NIBSS or payment network is contacted.
+                  </p>
+                </div>
+              </div>
+
+              <section className="payment-layout">
+                <div className="panel payment-form-panel">
+                  <div className="panel-heading">
+                    <div>
+                      <h3>Payment request details</h3>
+                      <p>Provide the information you want assessed</p>
+                    </div>
+                    <Wallet size={20} />
+                  </div>
+
+                  <div className="form-section-label">
+                    <span>01</span> PAYMENT INFORMATION
+                  </div>
+
+                  <label className="field-label" htmlFor="payment-amount">
+                    Payment amount
+                  </label>
+
+                  <div className="amount-input-wrap">
+                    <span>₦</span>
+                    <input
+                      id="payment-amount"
+                      type="number"
+                      min="0"
+                      value={amount}
+                      onChange={(event) => setAmount(event.target.value)}
+                      placeholder="50000"
+                    />
+                  </div>
+
+                  <label className="field-label" htmlFor="payment-purpose">
+                    Payment purpose
+                  </label>
+
+                  <input
+                    id="payment-purpose"
+                    className="text-input"
+                    value={purpose}
+                    onChange={(event) => setPurpose(event.target.value)}
+                    placeholder="What are you paying for?"
+                  />
+
+                  <div className="form-section-label">
+                    <span>02</span> RECIPIENT INFORMATION
+                  </div>
+
+                  <label className="field-label" htmlFor="recipient-name">
+                    Intended recipient name
+                  </label>
+
+                  <input
+                    id="recipient-name"
+                    className="text-input"
+                    value={recipient}
+                    onChange={(event) => setRecipient(event.target.value)}
+                    placeholder="Enter recipient's name"
+                  />
+
+                  <label className="field-label" htmlFor="bank-name">
+                    Bank or financial institution
+                  </label>
+
+                  <select
+                    id="bank-name"
+                    className="text-input"
+                    value={bank}
+                    onChange={(event) => setBank(event.target.value)}
+                  >
+                    <option>Access Bank</option>
+                    <option>First Bank</option>
+                    <option>GTBank</option>
+                    <option>Zenith Bank</option>
+                    <option>UBA</option>
+                    <option>United Bank for Africa</option>
+                    <option>OPay</option>
+                    <option>Moniepoint</option>
+                    <option>PalmPay</option>
+                    <option>Other / Not specified</option>
+                  </select>
+
+                  <label className="field-label" htmlFor="account-number">
+                    Account number
+                  </label>
+
+                  <input
+                    id="account-number"
+                    className="text-input"
+                    inputMode="numeric"
+                    maxLength={10}
+                    value={account}
+                    onChange={(event) =>
+                      setAccount(event.target.value.replace(/\D/g, "").slice(0, 10))
+                    }
+                    placeholder="10-digit account number"
+                  />
+
+                  <button
+                    className="secondary-button full-button"
+                    onClick={performSimulatedLookup}
+                    disabled={accountLookup}
+                  >
+                    <Fingerprint size={17} />
+                    {accountLookup ? "Checking..." : "Simulate account-name enquiry"}
+                  </button>
+
+                  {lookupStatus && (
+                    <div className="lookup-result">
+                      <AlertTriangle size={17} />
+                      <div>
+                        <strong>{lookupStatus}</strong>
+                        {lookupName && <p>{lookupName}</p>}
+                      </div>
+                    </div>
+                  )}
+
+                  <div className="form-section-label">
+                    <span>03</span> PAYMENT COMMUNICATION
+                  </div>
+
+                  <label className="field-label" htmlFor="payment-message">
+                    Message, instruction or payment request
+                  </label>
+
+                  <textarea
+                    id="payment-message"
+                    className="message-input"
+                    rows={6}
+                    value={message}
+                    onChange={(event) => setMessage(event.target.value)}
+                    placeholder="Paste the payment request or describe what the person told you..."
+                  />
+
+                  <div className="voice-controls">
+                    <button
+                      className="secondary-button"
+                      onClick={startVoiceInput}
+                    >
+                      <Mic size={17} />
+                      Record voice
+                    </button>
+
+                    <span>
+                      <AudioLines size={15} />
+                      {voiceStatus || "English / Hausa browser support varies"}
+                    </span>
+                  </div>
+
+                  <div className="privacy-note">
+                    <LockKeyhole size={16} />
+                    Do not paste passwords, PINs, OTPs or other private credentials.
+                  </div>
+
+                  <button
+                    className="primary-button full-button assess-button"
+                    onClick={runAssessment}
+                 
   
