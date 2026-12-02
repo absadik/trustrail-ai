@@ -603,6 +603,18 @@ function App() {
 
   const isHausa = language === "HA";
 
+  const aiAnalysis =
+    aiResult &&
+    typeof aiResult.analysis === "object" &&
+    aiResult.analysis !== null
+      ? (aiResult.analysis as Record<string, unknown>)
+      : null;
+
+  const aiWarningSigns =
+    aiAnalysis && Array.isArray(aiAnalysis.warning_signs)
+      ? (aiAnalysis.warning_signs as unknown[]).map(String)
+      : [];
+
   return (
     <div className="app-shell">
 
@@ -1137,16 +1149,141 @@ function App() {
                     Do not paste passwords, PINs, OTPs or other private credentials.
                   </div>
 
-                  
-<button
-  className="primary-button full-button assess-button"
-  onClick={runAssessment}
->
-  <Sparkles size={17} />
-  Assess Payment
-</button>
-                        
-  
+                  <button
+                    className="primary-button full-button assess-button"
+                    onClick={runAssessment}
+                    disabled={aiLoading}
+                  >
+                    <Sparkles size={17} />
+                    {aiLoading ? "Assessing..." : "Assess Payment"}
+                  </button>
+                </div>
+
+                <aside className="panel result-panel">
+                  <div className="panel-heading">
+                    <div>
+                      <h3>Assessment result</h3>
+                      <p>Risk guidance for this payment request</p>
+                    </div>
+                    <ShieldCheck size={20} />
+                  </div>
+
+                  {!assessment ? (
+                    <div className="result-empty">
+                      <FileSearch size={34} />
+                      <strong>No assessment yet</strong>
+                      <p>
+                        Fill in the payment details, then select
+                        Assess Payment to see the result here.
+                      </p>
+                    </div>
+                  ) : (
+                    <>
+                      <div className="result-summary">
+                        <span className={`risk-pill ${riskClass(assessment.risk)}`}>
+                          {assessment.risk} RISK
+                        </span>
+                        <h3>{assessment.id}</h3>
+                        <p>{assessment.explanation}</p>
+                      </div>
+
+                      <div className="result-list">
+                        {assessment.signals.length > 0 ? (
+                          assessment.signals.map((signal) => (
+                            <div className="result-item" key={signal}>
+                              <AlertTriangle size={15} />
+                              <span>{signal}</span>
+                            </div>
+                          ))
+                        ) : (
+                          <div className="result-item">
+                            <CheckCircle2 size={15} />
+                            <span>
+                              No warning pattern covered by the local
+                              rules was detected.
+                            </span>
+                          </div>
+                        )}
+                      </div>
+
+                      {aiLoading && (
+                        <div className="ai-response">
+                          <h4>AI analysis</h4>
+                          <p>Checking the message with the AI service...</p>
+                        </div>
+                      )}
+
+                      {aiError && (
+                        <div className="ai-response">
+                          <h4>AI analysis unavailable</h4>
+                          <p>
+                            {aiError}. The local rules result above is
+                            still valid.
+                          </p>
+                        </div>
+                      )}
+
+                      {aiAnalysis && (
+                        <div className="ai-response">
+                          <h4>
+                            <BrainCircuit size={14} /> AI analysis
+                            {typeof aiAnalysis.risk_level === "string"
+                              ? ` · ${aiAnalysis.risk_level.toUpperCase()}`
+                              : ""}
+                          </h4>
+
+                          {typeof aiAnalysis.explanation === "string" && (
+                            <p>{aiAnalysis.explanation}</p>
+                          )}
+
+                          {aiWarningSigns.length > 0 && (
+                            <div className="result-list">
+                              {aiWarningSigns.map((sign) => (
+                                <div className="result-item" key={sign}>
+                                  <AlertTriangle size={15} />
+                                  <span>{sign}</span>
+                                </div>
+                              ))}
+                            </div>
+                          )}
+
+                          {typeof aiAnalysis.limitations === "string" &&
+                            aiAnalysis.limitations && (
+                              <p>
+                                <small>{aiAnalysis.limitations}</small>
+                              </p>
+                            )}
+                        </div>
+                      )}
+
+                      {aiAnalysis &&
+                        typeof aiAnalysis.recommended_action === "string" &&
+                        aiAnalysis.recommended_action && (
+                          <div className="result-action">
+                            <strong>Suggested next step: </strong>
+                            {aiAnalysis.recommended_action}
+                          </div>
+                        )}
+
+                      <button
+                        className="secondary-button full-button"
+                        onClick={copyAssessment}
+                      >
+                        <Copy size={16} />
+                        Copy assessment
+                      </button>
+
+                      <div className="result-disclaimer">
+                        This is a risk assessment, not a guarantee of
+                        safety. Always verify the recipient independently.
+                      </div>
+                    </>
+                  )}
+                </aside>
+              </section>
+            </>
+          )}
+
           {/* RESEARCH LAB */}
           {section === "research" && (
             <>
